@@ -15,7 +15,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 SITE = 'https://me.dufengyun.xyz'
-ROUTES = ['/', '/about', '/projects', '/projects/dsh-desktop', '/projects/wozhi', '/community/ai-lab', '/sources', '/faq', '/speaking', '/publications', '/timeline', '/research', '/research/readable-html', '/community/ai-lab/archive']
+ROUTES = ['/', '/about', '/projects', '/projects/dsh-desktop', '/projects/wozhi', '/projects/raise-an-ai', '/community/ai-lab', '/sources', '/faq', '/speaking', '/publications', '/timeline', '/research', '/research/readable-html', '/community/ai-lab/archive']
 
 class Page(HTMLParser):
     def __init__(self):

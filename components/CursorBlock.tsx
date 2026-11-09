@@ -58,6 +58,7 @@ export default function CursorBlock() {
   return (
     <div
       aria-hidden
+      data-visible={!hidden}
       className="cursor-block pointer-events-none fixed inset-0 z-[100]"
       style={{ opacity: hidden ? 0 : 1, transition: 'opacity 180ms' }}
     >

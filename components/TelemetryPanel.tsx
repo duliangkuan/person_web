@@ -89,9 +89,9 @@ function Cell({ k, startOn, delay }: { k: KPI; startOn: boolean; delay: number }
 
   return (
     <div className="group relative glass chrome-edge p-3 md:p-4 font-mono">
-      <div className="flex items-center justify-between text-[10px] tracking-[0.3em] text-bone/50">
-        <span>&gt; {k.label}</span>
-        <span className="text-electro/70">
+      <div className="flex items-start justify-between gap-1 text-[9px] tracking-[0.14em] text-bone/50">
+        <span className="min-w-0 [overflow-wrap:anywhere]">&gt; {k.label}</span>
+        <span className="shrink-0 text-electro/70">
           .{String(tick).padStart(2, '0')}
         </span>
       </div>
@@ -149,11 +149,11 @@ export default function TelemetryPanel() {
 
   return (
     <div ref={rootRef} className="w-full">
-      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em] text-retina/80">
+      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-retina/80 md:gap-3 md:text-[11px] md:tracking-[0.35em]">
         <span className="h-1.5 w-1.5 bg-retina shadow-retina animate-pulse" />
         <span>[ SYS_METRICS.OVERVIEW ]</span>
         <span className="flex-1 h-px bg-gradient-to-r from-retina/50 via-electro/40 to-transparent" />
-        <span className="text-bone/40">polling · 180ms</span>
+        <span className="hidden text-bone/40 sm:inline">polling · 180ms</span>
       </div>
 
       <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">

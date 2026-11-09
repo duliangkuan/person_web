@@ -16,9 +16,10 @@ const LINKS = [
 
 export default function TopHUD() {
   const [active, setActive] = useState('hero');
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
+    setNow(new Date());
     const i = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(i);
   }, []);
@@ -42,32 +43,28 @@ export default function TopHUD() {
     return () => obs.disconnect();
   }, []);
 
-  const ts = now.toISOString().replace('T', ' ').slice(0, 19);
-
-  const go = (id: string) => () => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const ts = now?.toISOString().replace('T', ' ').slice(0, 19) ?? '—';
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[60] pointer-events-none">
       <div className="mx-auto max-w-7xl px-6 md:px-10 pt-4 pointer-events-auto">
         <div className="flex items-center gap-4 font-mono text-[11px]">
-          <button onClick={go('hero')} className="flex items-center gap-2 group">
+          <a href="#hero" className="flex items-center gap-2 group">
             <span className="h-2 w-2 bg-retina shadow-retina" />
             <span className="tracking-[0.35em] text-bone group-hover:glow-retina">DU.VIBE.SPACE</span>
-          </button>
+          </a>
           <span className="text-bone/30">::</span>
           <span className="text-electro/80 tracking-[0.3em]">AI_BUILDER · COMMUNITY</span>
           <span className="flex-1 h-px bg-gradient-to-r from-retina/40 via-electro/30 to-transparent" />
           <span className="hidden md:inline text-bone/40">UTC {ts}</span>
         </div>
 
-        <nav className="mt-3 hidden md:flex gap-2 flex-wrap">
+        <nav aria-label="首页板块" className="mt-3 hidden md:flex gap-2 flex-wrap">
           {LINKS.map((l) => (
-            <button
+            <a
               key={l.id}
-              onClick={go(l.id)}
+              href={`#${l.id}`}
+              aria-current={active === l.id ? "location" : undefined}
               className={`px-3 py-1 font-mono text-[11px] tracking-[0.25em] border transition ${
                 active === l.id
                   ? 'border-retina text-retina shadow-retina bg-retina/5'
@@ -75,7 +72,7 @@ export default function TopHUD() {
               }`}
             >
               {l.label}
-            </button>
+            </a>
           ))}
         </nav>
       </div>

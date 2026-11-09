@@ -7,7 +7,6 @@ import SectionHeading from '../SectionHeading';
 const CONTACT = {
   Name: '杜亮宽 (Du Fengyun)',
   Role: 'AI Builder · 开源社区联创 · 风云AI学习社发起人',
-  Phone: '15614325230',
   Email: '2330304961@qq.com',
 };
 
@@ -143,12 +142,6 @@ export default function Manifesto() {
               className="inline-flex items-center gap-2 px-3 py-1 border border-retina/30 text-retina hover:shadow-retina"
             >
               <span className="h-1.5 w-1.5 bg-retina" /> MAIL
-            </a>
-            <a
-              href="tel:+8615614325230"
-              className="inline-flex items-center gap-2 px-3 py-1 border border-electro/30 text-electro hover:shadow-electro"
-            >
-              <span className="h-1.5 w-1.5 bg-electro" /> PHONE
             </a>
             <a
               href="https://github.com/duliangkuan"

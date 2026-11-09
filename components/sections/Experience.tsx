@@ -34,7 +34,7 @@ const ITEMS = [
 function CommitHeatmap() {
   const weeks = 26;
   const days = 7;
-  const cells = Array.from({ length: weeks * days }, () => Math.random());
+  const cells = Array.from({ length: weeks * days }, (_, i) => ((i * 73 + i * i * 19) % 101) / 101);
   return (
     <div
       className="grid gap-[2px]"

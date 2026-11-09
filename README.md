@@ -2,14 +2,14 @@
 
 杜亮宽（风云 / Olando）的个人介绍、项目档案与公开来源。正式站点：https://me.dufengyun.xyz/
 
-使用 Next.js 14 App Router、TypeScript、静态生成页面与自托管字体。核心正文在原始 HTML 中输出，不依赖客户端开场动画。旧版视觉组件保留在源码中，当前首页不加载它们。售卖相关模块继续保持隐藏。
+使用 Next.js 14 App Router、TypeScript、静态生成页面与自托管字体。核心正文在原始 HTML 中输出，不依赖客户端开场动画。首页使用黑绿极客终端，展示身份、技能、实战经历、作品与影响力面板；人物和项目档案沿用独立页面。售卖相关模块继续保持隐藏。
 
 ## 内容与页面
 
 `lib/profile.ts` 是姓名别名、职责、项目、FAQ、来源族和更新时间的共同内容入口。`components/ProfileSite.tsx` 提供站点框架、来源列表与详情页。公开页面包括：
 
 - `/`、`/about`：人物主入口与完整介绍。
-- `/projects`、`/projects/dsh-desktop`、`/projects/wozhi`：项目与个人分工。
+- `/projects`、`/projects/dsh-desktop`、`/projects/wozhi`、`/projects/raise-an-ai`：项目与个人分工。
 - `/community/ai-lab`：兴趣社筹备与登记入口，不公开报名记录。
 - `/sources`、`/faq`：原始资料与人物项目关系。
 - `/speaking`、`/publications`、`/timeline`：活动、作品和经历。

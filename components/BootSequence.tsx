@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const LINES = [
@@ -29,10 +29,11 @@ export default function BootSequence({ onExit }: { onExit: () => void }) {
   const [visible, setVisible] = useState(true);
   const [printed, setPrinted] = useState<string[]>([]);
   const [done, setDone] = useState(false);
-  const timers = useRef<number[]>([]);
+
 
   useEffect(() => {
     let acc = 0;
+    const timers: number[] = [];
     LINES.forEach((line, i) => {
       const delay = i === 0 ? 120 : 35 + Math.random() * 55;
       acc += delay;
@@ -40,18 +41,17 @@ export default function BootSequence({ onExit }: { onExit: () => void }) {
         setPrinted((prev) => [...prev, line]);
         if (i === LINES.length - 1) setDone(true);
       }, acc);
-      timers.current.push(t);
+      timers.push(t);
     });
-    return () => { timers.current.forEach(clearTimeout); };
+    return () => { timers.forEach(clearTimeout); };
   }, []);
 
   useEffect(() => {
-    if (!done) return;
     const exit = () => {
       setVisible(false);
-      setTimeout(onExit, 420);
+
     };
-    const autoTimer = window.setTimeout(exit, 3500);
+    const autoTimer = window.setTimeout(exit, 1800);
     window.addEventListener('keydown', exit, { once: true });
     window.addEventListener('pointerdown', exit, { once: true });
     return () => {
@@ -59,10 +59,10 @@ export default function BootSequence({ onExit }: { onExit: () => void }) {
       window.removeEventListener('keydown', exit);
       window.removeEventListener('pointerdown', exit);
     };
-  }, [done, onExit]);
+  }, []);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onExit}>
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
@@ -78,14 +78,14 @@ export default function BootSequence({ onExit }: { onExit: () => void }) {
               du_kernel • cold boot
               <span className="ml-auto text-electro">v4.7.1</span>
             </div>
-            <pre className="whitespace-pre-wrap text-retina/90">
+            <div className="whitespace-pre-wrap text-retina/90">
               {printed.map((line, i) => (
                 <div key={i} className={line.startsWith('[00:00.291]') ? 'text-electro' : undefined}>
                   {line}
                   {i === printed.length - 1 && !done && <span className="animate-blinkCursor">▌</span>}
                 </div>
               ))}
-            </pre>
+            </div>
             {done && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}

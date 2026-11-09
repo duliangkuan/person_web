@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import SectionHeading from '../SectionHeading';
 
@@ -13,6 +14,12 @@ export default function Projects() {
       />
 
       <div className="grid grid-cols-12 gap-6">
+        <nav aria-label="项目档案" className="col-span-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-retina/80">
+          <Link href="/projects/dsh-desktop">DSH Desktop ↗</Link>
+          <Link href="/projects/wozhi">窝知 ↗</Link>
+          <Link href="/projects/raise-an-ai">Raise an AI ↗</Link>
+          <Link href="/projects">全部项目档案 ↗</Link>
+        </nav>
         {/* deepseek-harness-desktop */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
@@ -36,12 +43,12 @@ export default function Projects() {
               </h3>
               <p className="mt-5 max-w-3xl font-mono text-[13px] md:text-sm leading-relaxed text-bone/75">
                 为 DeepSeek Harness 插件生态打造的现代化桌面端解决方案。万物皆插件，桌面本身也是插件。
-                三位联合创始人共同发起，我担任 <span className="text-retina">开源社区联创</span>，
+                作为 <span className="text-retina">早期联合发起者之一</span>，我
                 负责品牌传播、对外推广、社区建设与运营。
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2 font-mono text-[10px] tracking-[0.2em]">
-                {['CO-FOUNDER', 'CHIEF_OPERATING_OFFICER', 'COMMUNITY', 'GROWTH', 'OPEN_SOURCE'].map((tag) => (
+                {['CO-INITIATOR', 'COMMUNITY', 'GROWTH', 'OPEN_SOURCE'].map((tag) => (
                   <span key={tag} className="border border-electro/30 bg-electro/[0.05] px-3 py-1.5 text-electro/90">
                     {tag}
                   </span>
@@ -49,7 +56,7 @@ export default function Projects() {
               </div>
 
               <a
-                href="https://github.com/anywhere-labs/deepseek-harness-desktop"
+                href="https://github.com/anywhere-labs/dsh-desktop"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-8 inline-flex items-center gap-3 border border-retina/50 px-5 py-3 font-mono text-xs tracking-[0.28em] text-retina hover:bg-retina hover:text-black transition-colors"
@@ -70,7 +77,7 @@ export default function Projects() {
               </div>
               <div className="mt-8 border border-bone/10 p-4 font-mono text-[11px] leading-relaxed text-bone/55">
                 <div className="text-retina">&gt; org.anywhere_labs</div>
-                <div>&gt; role = cofounder.coo</div>
+                <div>&gt; role = community.co_initiator</div>
                 <div>&gt; scope = brand + community + ops</div>
                 <div className="text-electro">&gt; status = shipping</div>
               </div>

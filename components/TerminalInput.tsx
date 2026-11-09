@@ -103,6 +103,7 @@ export default function TerminalInput() {
             <span className="text-bone/40">$</span>
             <input
               ref={inputRef}
+              aria-label="终端命令"
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onFocus={() => setOpen(true)}

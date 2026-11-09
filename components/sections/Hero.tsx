@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import CRTIdent, { type CRTLine } from '../CRTIdent';
 import LiveLog from '../LiveLog';
@@ -10,7 +11,7 @@ import TelemetryPanel from '../TelemetryPanel';
 const IDENT_LINES: CRTLine[] = [
   { key: 'PERSONA',         value: 'Du Fengyun / 杜亮宽',                          tint: 'retina' },
   { key: 'CALLSIGN',        value: 'VIBE_ARCHITECT',                               tint: 'retina' },
-  { key: 'STATUS',          value: 'Lvl 20 / STDU_NODE / NEURAL_NETWORK_BUILDER',  tint: 'bone' },
+  { key: 'STATUS',          value: 'AI_BUILDER / NEURAL_NETWORK_BUILDER',  tint: 'bone' },
   { key: 'BASE_NODE',       value: 'BEIJING_GRID',                                 tint: 'retina', badge: 'ONLINE & SYNCED', badgeTint: 'electro' },
   { key: 'CURRENT_TASK',    value: 'DEEPSEEK_HARNESS_DESKTOP / FENGYUN_AI_CLUB',    tint: 'retina' },
   { key: 'FOUNDER_NODE',    value: 'OPEN-SOURCE COMMUNITY CO-INITIATOR / LEARNING_CLUB_FOUNDER',       tint: 'electro' },
@@ -31,20 +32,17 @@ const IconBook = () => (
   </svg>
 );
 
-export default function Hero() {
+export default function Hero({ summary }: { summary: string }) {
   return (
     <section id="hero" className="relative min-h-[100svh] w-full pt-24 md:pt-32 pb-24">
       {/* meta bar */}
-      <div className="mx-auto max-w-7xl px-6 md:px-10 flex items-center gap-3 overflow-hidden font-mono text-[11px] uppercase tracking-[0.35em] text-retina/70">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 flex items-center gap-2 overflow-hidden font-mono text-[9px] uppercase tracking-[0.18em] text-retina/70 md:gap-3 md:text-[11px] md:tracking-[0.35em]">
         <span className="h-1.5 w-1.5 bg-retina shadow-retina animate-pulse" />
         <span>kernel_boot_sequence</span>
         <span className="text-bone/30">//</span>
         <span className="text-bone/50">session</span>
         <span className="text-electro">#0001</span>
         <span className="flex-1 h-px bg-gradient-to-r from-retina/50 via-electro/40 to-transparent" />
-        <span className="hidden md:inline text-bone/40">
-          uptime: {new Date().getFullYear() - 2006}y
-        </span>
       </div>
 
       <div className="mx-auto max-w-7xl px-6 md:px-10 mt-10 md:mt-16 grid grid-cols-12 gap-6">
@@ -60,6 +58,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1
+            aria-label="杜亮宽"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
@@ -79,6 +78,12 @@ export default function Hero() {
             <span className="text-bone/30"> — </span>
             <span className="glow-retina">AI ARCHITECT</span>
           </motion.div>
+
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-bone/75">{summary}</p>
+          <nav aria-label="人物与项目档案" className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-retina/90">
+            <Link href="/about">人物档案 ↗</Link>
+            <Link href="/projects">全部项目 ↗</Link>
+          </nav>
 
           <motion.div
             initial={{ opacity: 0 }}

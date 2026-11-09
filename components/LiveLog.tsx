@@ -113,7 +113,7 @@ export default function LiveLog({ className = '' }: { className?: string }) {
       {/* header */}
       <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.35em]">
         <span className="h-1.5 w-1.5 bg-retina shadow-retina animate-pulse" />
-        <span className="text-retina/80">[ OPSLOG.LIVE ]</span>
+        <span className="text-retina/80">[ OPSLOG.SIMULATION ]</span>
         <span className="flex-1 h-px bg-gradient-to-r from-retina/50 via-electro/40 to-transparent" />
         <span className="text-bone/40">stream · 4Hz</span>
       </div>
