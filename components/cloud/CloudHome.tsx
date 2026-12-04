@@ -27,6 +27,12 @@ const PROJECT_FILTERS: { key: 'all' | ProjectItem['category']; label: string }[]
 
 export default function CloudHome() {
   const [replayTrigger, setReplayTrigger] = useState(0);
+  const [startWithSound, setStartWithSound] = useState(false);
+
+  const openVoicedIntro = () => {
+    setStartWithSound(true);
+    setReplayTrigger((n) => n + 1);
+  };
   const [projectFilter, setProjectFilter] = useState<'all' | ProjectItem['category']>('all');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [zoomQr, setZoomQr] = useState<{ src: string; title: string } | null>(null);
@@ -48,8 +54,8 @@ export default function CloudHome() {
 
   return (
     <div className="relative min-h-screen bg-obsidian text-pearl cloud-backdrop">
-      <CinematicIntro replayTrigger={replayTrigger} />
-      <CloudNavbar onReplayIntro={() => setReplayTrigger((n) => n + 1)} />
+      <CinematicIntro replayTrigger={replayTrigger} startWithSound={startWithSound} />
+      <CloudNavbar onReplayIntro={openVoicedIntro} activePath="/" />
 
       <main id="main-content" className="relative overflow-x-clip">
         {/* Background subtle grid */}
@@ -100,25 +106,25 @@ export default function CloudHome() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setReplayTrigger((n) => n + 1)}
+                  onClick={openVoicedIntro}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-skyGlow to-iris px-5 py-3 text-sm font-semibold text-obsidian shadow-cloud transition hover:brightness-110"
                 >
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                     <path d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7.25 4.5a.75.75 0 0 1 0 1.28l-7.25 4.5A.75.75 0 0 1 4.5 12.25v-9Z" />
                   </svg>
-                  观看 5 秒个人介绍大片
+                  观看有声个人介绍大片
                 </button>
+                <Link
+                  href="/submit"
+                  className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-semibold text-mint transition hover:bg-mint/20"
+                >
+                  ✦ AI 选题投稿漂浮墙 →
+                </Link>
                 <a
                   href="#projects"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-medium text-pearl transition hover:border-skyGlow/50 hover:bg-skyGlow/10"
                 >
                   查看代表作品 ↓
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-transparent px-5 py-3 text-sm font-medium text-slateText transition hover:border-white/30 hover:text-pearl"
-                >
-                  合作与联系
                 </a>
               </div>
 
@@ -154,35 +160,35 @@ export default function CloudHome() {
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[11px] text-pearl backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-                      {BRAND.location} · {BRAND.age}
+                      {BRAND.location} · ONLINE
                     </span>
                     <button
                       type="button"
-                      onClick={() => setReplayTrigger((n) => n + 1)}
+                      onClick={openVoicedIntro}
                       className="inline-flex items-center gap-1.5 rounded-full border border-skyGlow/40 bg-black/65 px-3 py-1 font-mono text-[11px] text-skyGlow backdrop-blur-md transition hover:bg-skyGlow/20"
                     >
-                      ▶ REPLAY INTRO
+                      🔊 播放有声介绍
                     </button>
                   </div>
                   <div className="absolute bottom-3.5 left-4 right-4">
                     <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-skyGlow">
-                      {BRAND.availability}
+                      {BRAND.en} · FOUNDER & BUILDER
                     </div>
                     <div className="mt-1 font-hans text-lg font-bold text-pearl">
-                      {BRAND.education.school} · {BRAND.education.degree}
+                      {BRAND.name} · {BRAND.person}
                     </div>
                     <div className="mt-0.5 text-xs text-slateText">
-                      {BRAND.education.period}
+                      {BRAND.focusLabel}
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-iris">
-                    CAMPUS & BUILDER BASE
+                    FOCUS & DIRECTION
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-slateText">
-                    {BRAND.education.campus}
+                    {BRAND.baseSummary}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-3 text-xs">
                     <a
@@ -201,8 +207,8 @@ export default function CloudHome() {
                     >
                       小红书 ↗
                     </a>
-                    <Link href="/about" className="font-mono text-mint hover:underline">
-                      完整人物档案 →
+                    <Link href="/submit" className="font-mono text-mint hover:underline">
+                      AI 选题投稿墙 →
                     </Link>
                   </div>
                 </div>
@@ -234,8 +240,8 @@ export default function CloudHome() {
         {/* ==================== 02. INTERNSHIPS ==================== */}
         <section id="internships" className="mx-auto max-w-7xl border-t border-white/10 px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeader
-            eyebrow="01 / INTERNSHIP EXPERIENCE"
-            title="三段一线 AI 实战实习"
+            eyebrow="01 / PRODUCTION EXPERIENCE"
+            title="三段一线 AI 实战经历"
             subtitle="从企业级 FDE 交付、北大医学部科研产品 0→1 到美团低代码 Agent 平台打磨，全部来自真实业务与上线闭环。"
           />
 
@@ -605,7 +611,7 @@ export default function CloudHome() {
                   06 / CONNECT WITH AGENT CLOUD
                 </div>
                 <h2 className="mt-3 font-hans text-3xl sm:text-4xl font-bold text-pearl">
-                  合作、实习、授课与项目共创
+                  合作、顾问、授课与项目共创
                 </h2>
                 <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-slateText">
                   如果你正在寻找能把 AI 智能体真正落地交付的 FDE / AI 产品建造者，或希望合作企业 AI 实训、开源社区增长与工作流定制，欢迎直接联系。

@@ -60,14 +60,8 @@ export const BRAND = {
   alias: '风云 / Olando',
   tagline: '把 AI 智能体做成真正能跑起来、能交付、能增长的产品与系统。',
   location: '北京',
-  age: '20 岁',
-  availability: '随时到岗 · 6 个月 · 每周 5 天',
-  education: {
-    school: '石家庄铁道大学',
-    degree: '车辆工程（本科 · 大三）',
-    period: '2024.09 – 2028.06',
-    campus: '校内 AI 社团社长 · 「政策信息搜集与检索」「铁路系统求职辅助」两项大创项目负责人（均已结项）',
-  },
+  focusLabel: 'AI 产品落地 · 智能体系统 · 开源社区',
+  baseSummary: '专注 OpenClaw 架构、企业级 Agent 交付、Vibe Coding 全栈开发与 AI 实训体系建设。',
   certifications: [
     '工信部 AI 智能体应用工程师（高级）',
     '北京人工智能产教融合基地认证 AI 讲师',
@@ -97,7 +91,7 @@ export const HERO_METRICS: MetricItem[] = [
   },
   {
     value: '3 段',
-    label: '一线 AI 实战实习',
+    label: '一线 AI 实战项目',
     detail: '精英座 FDE（联想 VOC）· 北大医学部 · 美团低代码 Agent',
   },
   {
@@ -116,7 +110,7 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: 'jingyingzuo',
     company: '北京精英座人工智能科技集团有限公司',
-    role: 'FDE 工程师实习生',
+    role: 'FDE 工程师',
     period: '2026.06 – 2026.09',
     project: '联想产品用户之声（VOC）智能体 & 知识库私域体系',
     summary:
@@ -132,7 +126,7 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: 'pku-ebm',
     company: '医纪元 × 北京大学医学部',
-    role: '循证医学 AI 科研工具全链路实习生',
+    role: '循证医学 AI 科研工具全链路核心成员',
     period: '2025.09 – 2025.11',
     project: '循证医学研究 AI 产品 0→1 研发与商业化验证',
     summary:
@@ -148,7 +142,7 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: 'meituan',
     company: '北京三快在线科技有限公司（美团）',
-    role: 'Agent 测试开发项目实习生',
+    role: 'Agent 测试开发工程师',
     period: '2025.07 – 2025.08',
     project: '对标 Coze 的低代码 Agent 搭建平台 0→1 打磨',
     summary:
@@ -417,7 +411,7 @@ export const COMMERCIAL_AND_EVENTS: ActivityItem[] = [
     title: '工作流、智能体与网站定制开发',
     role: '独立开发者',
     summary:
-      '为自媒体、保险、电商、教育、学生赛事等多行业客户提供 AI 工作流、智能体与网站定制化线上交付，沉淀标准化「需求分析→方案设计→报价协商→开发落地→最终交付」方法论。',
+      '为自媒体、保险、电商、教育等多行业客户提供 AI 工作流、智能体与网站定制化线上交付，沉淀标准化「需求分析→方案设计→报价协商→开发落地→最终交付」方法论。',
     highlights: [
       '稳定月收入 1w+，峰值月收入 2w，通过淘宝店铺派单群与小红书实现稳定获客。',
       '针对非技术背景客户需求模糊的痛点，建立高转化沟通框架，让方案通俗易懂、交付贴合预期。',
@@ -472,7 +466,7 @@ export const COMMERCIAL_AND_EVENTS: ActivityItem[] = [
     title: '海淀区温泉镇 AIGC 公益技能培训',
     role: '授课讲师',
     summary:
-      '面向失业人员、灵活就业人员与高校毕业生授课，从零演示脚本策划、AI 画面生成到视频合成导出的完整工作流并带领上机完成作品。',
+      '面向职场转型与灵活就业人群授课，从零演示脚本策划、AI 画面生成到视频合成导出的完整工作流并带领上机完成作品。',
     highlights: ['以零基础友好方式拆解 AIGC 创作流程，确保每位学员现场完成可导出成品。'],
     link: { label: '温泉镇活动报道', href: 'https://mp.weixin.qq.com/s/kTOdhRdHnNSkLnEQoCDP7A', external: true },
   },
@@ -490,7 +484,7 @@ export const COMMERCIAL_AND_EVENTS: ActivityItem[] = [
 ];
 
 export const GEO_LINKS = [
-  { label: '个人详细介绍', href: '/about', desc: '身份、教育、三段实习与核心方向' },
+  { label: '个人详细介绍', href: '/about', desc: '身份、一线实战经历与核心方向' },
   { label: '全部项目档案', href: '/projects', desc: '开源、硬件原型、工作流与系统索引' },
   { label: 'DSH Desktop', href: '/projects/dsh-desktop', desc: '3.68万 Stars 社区职责与项目边界' },
   { label: '窝知智能猫窝', href: '/projects/wozhi', desc: '京东 Aidol 48h 原型与团队分工' },

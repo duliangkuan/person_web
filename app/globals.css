@@ -124,6 +124,76 @@ main {
   color: transparent;
 }
 
+/* ===== Floating Flow Topic Wall ===== */
+@keyframes flowLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes flowRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.flow-lane-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.flow-track-left {
+  display: flex;
+  width: max-content;
+  animation: flowLeft 42s linear infinite;
+}
+
+.flow-track-right {
+  display: flex;
+  width: max-content;
+  animation: flowRight 48s linear infinite;
+}
+
+.flow-track-fast {
+  display: flex;
+  width: max-content;
+  animation: flowLeft 36s linear infinite;
+}
+
+.flow-lane:hover .flow-track-left,
+.flow-lane:hover .flow-track-right,
+.flow-lane:hover .flow-track-fast {
+  animation-play-state: paused;
+}
+
+.float-bob-a {
+  animation: floatBob 5.2s ease-in-out infinite;
+}
+
+.float-bob-b {
+  animation: floatBob 6.1s ease-in-out -2.1s infinite;
+}
+
+.float-bob-c {
+  animation: floatBob 5.7s ease-in-out -3.6s infinite;
+}
+
 /* ===== Subpages (.profile-site) Unified Dark Cloud Theme ===== */
 :where(.profile-site) a {
   color: inherit;
